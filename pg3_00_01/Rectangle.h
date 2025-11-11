@@ -1,11 +1,12 @@
-+ACM-pragma once
-+ACM-include +ACI-IShape.h+ACI-
+#pragma once
+#include "IShape.h"
 
-class Rectangle : public IShape +AHs-
+class Rectangle : public IShape {
+
 public:
-	void Size() override+ADs-
-	void Draw() override+ADs-
+	void Size() override;
+	void Draw() override;
 
 private:
-	int answer +AD0- 0+ADs-
-+AH0AOw-
+	int answer = 0;
+};

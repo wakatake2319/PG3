@@ -1,11 +1,14 @@
-+ACM-pragma once
-+ACM-include +ACI-IShape.h+ACI-
+#pragma once
 
-class Circle : public IShape +AHs-
+#include "IShape.h"
+
+
+class Circle : public IShape {
+
 public:
-	void Size() override+ADs-
-	void Draw() override+ADs-
+	void Size() override;
+	void Draw() override;
 
-private:
-	float answer +AD0- 0.0f+ADs-
-+AH0AOw-
+private: 
+	float answer = 0;
+};

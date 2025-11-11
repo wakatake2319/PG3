@@ -1,5 +1,5 @@
-+ACM-include +ACI-Rectangle.h+ACI-
+#include "Rectangle.h"
 
-void Rectangle::Size() +AHs- answer +AD0- wide +ACo- height+ADs- +AH0-
+void Rectangle::Size() { answer = wide * height; }
 
-void Rectangle::Draw() +AHs- printf(+ACJ37V9iMG6XYnpN/xoAJQ-d+AFw-n+ACI-, answer)+ADs- +AH0-
+void Rectangle::Draw() { printf("íZå`ÇÃñ êœÅF%d\n", answer); }

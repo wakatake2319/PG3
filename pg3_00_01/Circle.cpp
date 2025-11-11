@@ -1,5 +1,5 @@
-+ACM-include +ACI-Circle.h+ACI-
+#include "Circle.h"
 
-void Circle::Size() +AHs- answer +AD0- radius +ACo- radius +ACo- 3.14f+ADs- +AH0-
+void Circle::Size() { answer = radius * radius * 3.14f; }
 
-void Circle::Draw() +AHs- printf(+ACJRhjBul2J6Tf8aACU-0.2f+AFw-n+ACI-, answer)+ADs- +AH0-
+void Circle::Draw() { printf("â~ÇÃñ êœÅF%0.2f\n", answer); }
