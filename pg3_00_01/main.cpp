@@ -1,31 +1,25 @@
-#include <stdio.h>
+#include "GameManager.h"
+#include <Novice.h>
 
-#include "Circle.h"
-#include "IShape.h"
-#include "Rectangle.h"
+const char kWindowTitle[] = "LE2*_**_***_***";
 
+// Windowsアプリでのエントリーポイント(main関数)
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 
-using namespace std;
+	// ライブラリの初期化
+	Novice::Initialize(kWindowTitle, 1280, 720);
 
+	// ゲームマネージャ生成
+	GameManager* gameManager = new GameManager();
 
-int main(void) {
+	// ゲーム実行
+	gameManager->Run();
 
-	IShape* shape[2];
+	// 解放
+	delete gameManager;
 
-	shape[0] = new Circle;
-	shape[1] = new Rectangle;
-
-	printf("円の半径:4\n短形の底辺:2\n短形の高さ:3\n");
-
-	// 面積を計算
-	for (int i = 0; i < 2; i++)
-		shape[i]->Size();
-
-	printf("\n");
-
-	// 面積を画面に表示
-	for (int i = 0; i < 2; i++)
-		shape[i]->Draw();
+	// ライブラリの終了
+	Novice::Finalize();
 
 	return 0;
 }
