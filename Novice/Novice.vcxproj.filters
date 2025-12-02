@@ -43,6 +43,15 @@
     <ClCompile Include="TitleScene.cpp">
       <Filter>ソース</Filter>
     </ClCompile>
+    <ClCompile Include="Command.cpp">
+      <Filter>ソース</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>ソース</Filter>
+    </ClCompile>
+    <ClCompile Include="InputHandler.cpp">
+      <Filter>ソース</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\KamataEngine\DirectXGame\audio\Audio.h">
@@ -139,6 +148,18 @@
       <Filter>ヘッダー</Filter>
     </ClInclude>
     <ClInclude Include="TitleScene.h">
+      <Filter>ヘッダー</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>ヘッダー</Filter>
+    </ClInclude>
+    <ClInclude Include="Command.h">
+      <Filter>ヘッダー</Filter>
+    </ClInclude>
+    <ClInclude Include="MathType.h">
+      <Filter>ヘッダー</Filter>
+    </ClInclude>
+    <ClInclude Include="InputHandler.h">
       <Filter>ヘッダー</Filter>
     </ClInclude>
   </ItemGroup>
