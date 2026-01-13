@@ -52,6 +52,12 @@
     <ClCompile Include="InputHandler.cpp">
       <Filter>ソース</Filter>
     </ClCompile>
+    <ClCompile Include="Map.cpp">
+      <Filter>ソース</Filter>
+    </ClCompile>
+    <ClCompile Include="MapLoader.cpp">
+      <Filter>ソース</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\KamataEngine\DirectXGame\audio\Audio.h">
@@ -160,6 +166,12 @@
       <Filter>ヘッダー</Filter>
     </ClInclude>
     <ClInclude Include="InputHandler.h">
+      <Filter>ヘッダー</Filter>
+    </ClInclude>
+    <ClInclude Include="Map.h">
+      <Filter>ヘッダー</Filter>
+    </ClInclude>
+    <ClInclude Include="MapLoader.h">
       <Filter>ヘッダー</Filter>
     </ClInclude>
   </ItemGroup>

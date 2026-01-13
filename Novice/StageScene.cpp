@@ -13,6 +13,8 @@ void StageScene::Initialize() {
 
 	player_ = new Player();
 	player_->Init();
+
+	mapLoader_.LoadAsync("NoviceResources/map.csv");
 }
 
 void StageScene::Update(char* keys, char* preKeys) {
@@ -41,6 +43,22 @@ void StageScene::Draw() {
 	// 自機
 	player_->Draw();
 
+	    if (!mapLoader_.IsLoaded()) {
+		Novice::ScreenPrintf(0, 0, "Loading...");
+		return;
+	}
 
+	Map& map = mapLoader_.GetMap();
+	const int chipSize = 32;
+
+	for (int y = 0; y < map.height; y++) {
+		for (int x = 0; x < map.width; x++) {
+			int chip = map.chips[y * map.width + x];
+
+			if (chip == 1) {
+				Novice::DrawBox(x * chipSize, y * chipSize, chipSize, chipSize, 0.0f, 0x00FF00FF, kFillModeSolid);
+			}
+		}
+	}
 
 }
