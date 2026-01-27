@@ -1,64 +1,25 @@
-#include <iostream>
-#include <Windows.h>
-#include <stdio.h>
-#include <list>
-#include <algorithm>
-#include <string>
-#include <vector>
-#include <stdlib.h>
-#include <time.h>
+#include "GameManager.h"
+#include <Novice.h>
 
-using namespace std;
+const char kWindowTitle[] = "LE2*_**_***_***";
 
-class Enemy {
-public:
-	void Update(); // 状態の更新
+// Windowsアプリでのエントリーポイント(main関数)
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 
-	void Approach(); // 接近
-	void Attack();   // 攻撃
-	void Retreat();  // 離脱
+	// ライブラリの初期化
+	Novice::Initialize(kWindowTitle, 1280, 720);
 
-	// 関数ポインタテーブル
-	static void (Enemy::* table[])();
+	// ゲームマネージャ生成
+	GameManager* gameManager = new GameManager();
 
-private:
-	int index = 0; // 関数テーブルのインデックス
-};
+	// ゲーム実行
+	gameManager->Run();
 
-void Enemy::Approach() { cout << "敵が接近！" << endl; }
+	// 解放
+	delete gameManager;
 
-void Enemy::Attack() { cout << "敵が攻撃！" << endl; }
-
-void Enemy::Retreat() { cout << "敵が離脱！" << endl; }
-
-void Enemy::Update() {
-
-	// 関数テーブルから関数を実行
-	(this->*table[index])();
-
-	cout << "次の状態に移行 (0: はい、 他: いいえ)";
-	int input;
-	cin >> input;
-
-	if (input == 0) {
-		index = (index + 1) % 3;
-	}
-}
-
-// メンバ関数ポインタテーブル
-void (Enemy::* Enemy::table[])() = {
-    &Enemy::Approach, // インデックス0
-    &Enemy::Attack,       // インデックス1
-    &Enemy::Retreat        // インデックス2
-};
-
-int main() {
-
-	Enemy enemy;
-
-	while (1) {
-		enemy.Update();
-	}
+	// ライブラリの終了
+	Novice::Finalize();
 
 	return 0;
 }
