@@ -24,8 +24,6 @@ int GameManager::Run() {
 	char keys[256] = {0};
 	char preKeys[256] = {0};
 
-
-
 	while (Novice::ProcessMessage() == 0) {
 		// フレームの開始
 		Novice::BeginFrame();
@@ -33,8 +31,6 @@ int GameManager::Run() {
 		// キー入力を受け取る
 		memcpy(preKeys, keys, 256);
 		Novice::GetHitKeyStateAll(keys);
-
-
 
 		// 前のシーンに現在のシーンを代入
 		prevSceneNo_ = currentSceneNo_;
@@ -49,14 +45,8 @@ int GameManager::Run() {
 		// 現在シーンの更新
 		sceneArr_[currentSceneNo_]->Update(keys, preKeys);
 
-
-
 		// 現在シーンの描画
 		sceneArr_[currentSceneNo_]->Draw();
-
-
-
-
 
 		// フレームの終了
 		Novice::EndFrame();
